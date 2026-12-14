@@ -1,14 +1,13 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import './globals.css';
+import Nav from '@/components/Nav';
 import { site } from '@/data/site';
 
 export const metadata = {
   title: { default: `${site.legalName} | ${site.tagline}`, template: `%s | ${site.name}` },
   description: `Product catalogue of ${site.legalName}, New Delhi.`,
 };
-
-const nav = [['/products', 'Products'], ['/about', 'About'], ['/contact', 'Contact']];
 
 export default function RootLayout({ children }) {
   return (
@@ -19,7 +18,7 @@ export default function RootLayout({ children }) {
             <Link href="/" className="logo">
               <Image src="/logo.png" alt={site.legalName} width={900} height={196} preload />
             </Link>
-            <nav>{nav.map(([href, label]) => <Link key={href} href={href}>{label}</Link>)}</nav>
+            <Nav />
           </div>
         </header>
         <main>{children}</main>

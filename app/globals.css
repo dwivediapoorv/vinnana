@@ -5,12 +5,14 @@ a { color: var(--brand); }
 .wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
 .narrow p, .narrow address { max-width: 60ch; margin-top: 16px; font-style: normal; }
 header { border-bottom: 1px solid var(--line); }
-.bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; padding: 16px 0; }
+.bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; column-gap: 16px; padding: 14px 0; }
 .logo img { display: block; height: 40px; width: auto; }
 @media (min-width: 700px) { .logo img { height: 52px; } }
 nav { display: flex; gap: 20px; }
 nav a { color: var(--ink); text-decoration: none; }
-nav a:hover { color: var(--brand); }
+nav a:hover, nav a[aria-current] { color: var(--brand); }
+.menu-button { display: none; flex-direction: column; justify-content: center; align-items: center; gap: 5px; width: 44px; height: 44px; margin-right: -10px; background: none; border: 0; cursor: pointer; }
+.menu-button span { width: 24px; height: 2px; background: var(--ink); border-radius: 2px; }
 h1 { font-size: clamp(1.8rem, 5vw, 2.8rem); line-height: 1.2; }
 h2 { font-size: 1.35rem; margin: 32px 0 16px; }
 .hero { background: var(--soft); padding: 64px 0; }
@@ -37,3 +39,20 @@ dt { color: var(--muted); font-size: .85rem; }
 dd { margin-bottom: 12px; }
 footer { border-top: 1px solid var(--line); padding: 32px 0; color: var(--muted); font-size: .9rem; }
 footer p + p { margin-top: 12px; }
+
+@media (max-width: 699px) {
+  .menu-button { display: flex; }
+  nav { display: none; flex-basis: 100%; flex-direction: column; gap: 0; padding-top: 8px; }
+  nav.open { display: flex; }
+  nav a { padding: 12px 0; border-top: 1px solid var(--line); }
+  .hero { padding: 40px 0; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .card { overflow-wrap: anywhere; }
+  .card .ph { aspect-ratio: 1; text-align: center; padding: 8px; }
+  .card .ph strong { font-size: 1.15rem; }
+  .card .ph span { font-size: .75rem; }
+  .card-body { padding: 10px; }
+  .card-body .tag { display: block; font-size: .62rem; letter-spacing: .02em; }
+  .card-body h3 { font-size: .95rem; line-height: 1.3; margin: 4px 0; }
+  .card-body p { font-size: .78rem; line-height: 1.45; }
+}
