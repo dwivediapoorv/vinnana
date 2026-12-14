@@ -1,4 +1,24 @@
-# Vinnana Care LLP products
+# Vinnana website
+
+Next.js site for Vinnana Care LLP.
+
+## Run
+
+    npm install
+    npm run dev
+
+## Deploy on Vercel
+
+Import this repo at https://vercel.com/new and keep the default settings.
+
+## Edit
+
+- Company details: `data/site.js`
+- Products: `data/products.js`
+- Product photos: add to `public/products/` and set `image` on the product
+- Logo: the text link in `app/layout.js`
+
+## Product data files
 
 Data for the 6 products on https://www.1mg.com/marketer/vinnana-care-llp-88949, collected on 14 December 2026.
 
