@@ -16,7 +16,7 @@ Import this repo at https://vercel.com/new and keep the default settings.
 - Company details: `data/site.js`
 - Products: `data/products.js`
 - Product photos: add to `public/products/` and set `image` on the product
-- Logo: the text link in `app/layout.js`
+- Logo: `public/logo.png` (tab icon: `app/icon.png`)
 
 ## Product data files
 

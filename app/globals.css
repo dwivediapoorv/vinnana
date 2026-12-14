@@ -1,4 +1,4 @@
-:root { --ink: #14232e; --muted: #556773; --brand: #0b6e6b; --soft: #eef6f5; --line: #dbe5e7; }
+:root { --ink: #0b2340; --muted: #52657a; --brand: #1b5c96; --soft: #eef4fa; --line: #dbe5e7; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: var(--ink); line-height: 1.6; background: #fff; }
 a { color: var(--brand); }
@@ -6,7 +6,8 @@ a { color: var(--brand); }
 .narrow p, .narrow address { max-width: 60ch; margin-top: 16px; font-style: normal; }
 header { border-bottom: 1px solid var(--line); }
 .bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; padding: 16px 0; }
-.logo { font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em; text-decoration: none; }
+.logo img { display: block; height: 40px; width: auto; }
+@media (min-width: 700px) { .logo img { height: 52px; } }
 nav { display: flex; gap: 20px; }
 nav a { color: var(--ink); text-decoration: none; }
 nav a:hover { color: var(--brand); }

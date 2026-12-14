@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import './globals.css';
 import { site } from '@/data/site';
@@ -15,8 +16,9 @@ export default function RootLayout({ children }) {
       <body>
         <header>
           <div className="wrap bar">
-            {/* Text logo: swap for the logo file later */}
-            <Link href="/" className="logo">{site.name}</Link>
+            <Link href="/" className="logo">
+              <Image src="/logo.png" alt={site.legalName} width={900} height={196} preload />
+            </Link>
             <nav>{nav.map(([href, label]) => <Link key={href} href={href}>{label}</Link>)}</nav>
           </div>
         </header>
