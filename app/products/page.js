@@ -10,7 +10,7 @@ export default function Products() {
       {categories.map((c) => (
         <section key={c}>
           <h2>{c}</h2>
-          <div className="grid">{products.filter((p) => p.category === c).map((p) => <ProductCard key={p.slug} product={p} />)}</div>
+          <div className="grid">{products.filter((p) => p.category === c).map((p) => <ProductCard key={p.slug} product={p} showComposition />)}</div>
         </section>
       ))}
     </div>
