@@ -27,6 +27,7 @@ export default function RootLayout({ children }) {
             <p><strong>{site.legalName}</strong><br />{site.address.join(', ')}</p>
             <p>Information on this website is for reference and is not medical advice. Use prescription medicines only as directed by a registered medical practitioner.</p>
             <p>© {new Date().getFullYear()} {site.legalName}</p>
+            <p>Website developed and managed by <a href="https://rareinput.com" target="_blank" rel="noopener">Rare Input</a></p>
           </div>
         </footer>
       </body>
