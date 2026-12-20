@@ -36,7 +36,8 @@ export default async function Product({ params }) {
           {c && <p className="summary">{c.summary}</p>}
           {p.prescription && <p className="rx">Prescription medicine (Rx)</p>}
           <h2>Composition</h2>
-          <ul>{p.composition.map((c) => <li key={c}>{c}</li>)}</ul>
+          <ul>{p.composition.map((x) => <li key={x}>{x}</li>)}</ul>
+          {c?.preservative && <p>Preservative: {c.preservative}.</p>}
           {(p.pack || p.storage) && (
             <dl>
               {p.pack && <><dt>Pack size</dt><dd>{p.pack}</dd></>}
@@ -62,8 +63,17 @@ export default async function Product({ params }) {
             <ol>{c.howToUse.map((s) => <li key={s}>{s}</li>)}</ol>
           </section>
           <section className="info">
+            <h2>How it works</h2>
+            <p>{c.howItWorks}</p>
+          </section>
+          <section className="info">
             <h2>Safety information</h2>
             <ul>{c.cautions.map((s) => <li key={s}>{s}</li>)}</ul>
+          </section>
+          <section className="info">
+            <h2>Possible side effects</h2>
+            <ul>{c.sideEffects.map((s) => <li key={s}>{s}</li>)}</ul>
+            <p>These usually settle on their own. If they continue or get worse, stop using the gel and speak to a doctor.</p>
           </section>
           <section className="info">
             <h2>Frequently asked questions</h2>

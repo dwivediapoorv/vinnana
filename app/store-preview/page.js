@@ -17,8 +17,8 @@ const c = content['kt-gel'];
 
 const roles = [
   ['Diclofenac diethylamine 1.16% w/w', 'A pain and anti-inflammatory medicine that works on the skin.'],
-  ['Linseed oil 3% w/w', 'Helps the gel spread and be absorbed through the skin.'],
-  ['Methyl salicylate 10% w/w', 'Gives a cooling or warming feel on the skin.'],
+  ['Linseed oil 3% w/w', 'Helps reduce inflammation, supports blood flow and helps the gel pass through the skin.'],
+  ['Methyl salicylate 10% w/w', 'Gives a cooling feel on the skin.'],
   ['Menthol 5% w/w', 'Gives a cooling feel on the skin.'],
 ];
 
@@ -75,9 +75,11 @@ export default function StorePreview() {
               <li>Made in India</li><li>Secure checkout</li><li>Marketed by {site.legalName}</li>
             </ul>
             <div className="sp-acc">
-              <details open><summary>Composition</summary><ul>{product.composition.map((x) => <li key={x}>{x}</li>)}</ul></details>
+              <details open><summary>Composition</summary><ul>{product.composition.map((x) => <li key={x}>{x}</li>)}</ul><p>Preservative: {c.preservative}.</p></details>
               <details><summary>How to use</summary><ol>{c.howToUse.map((x) => <li key={x}>{x}</li>)}</ol></details>
+              <details><summary>How it works</summary><p>{c.howItWorks}</p></details>
               <details><summary>Safety information</summary><ul>{c.cautions.map((x) => <li key={x}>{x}</li>)}</ul></details>
+              <details><summary>Possible side effects</summary><ul>{c.sideEffects.map((x) => <li key={x}>{x}</li>)}</ul><p>These usually settle on their own. If they continue or get worse, stop using the gel and speak to a doctor.</p></details>
               <details><summary>Storage</summary><p>{product.storage}.</p></details>
             </div>
           </div>
