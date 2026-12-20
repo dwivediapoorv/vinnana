@@ -45,7 +45,7 @@ function Gallery() {
 export default function StorePreview() {
   return (
     <div className="sp">
-      <div className="sp-announce">Layout preview of the planned Shopify store. Prices and photos are placeholders.</div>
+      <div className="sp-announce">Layout preview of the planned Shopify store. Photos are placeholders.</div>
       <header className="sp-header">
         <div className="sp-wrap sp-bar">
           <Link href="/store-preview" className="sp-logo"><Image src="/logo.png" alt={site.legalName} width={900} height={196} preload /></Link>
