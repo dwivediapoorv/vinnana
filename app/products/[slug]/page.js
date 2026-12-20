@@ -16,7 +16,7 @@ const find = async (params) => {
 export async function generateMetadata({ params }) {
   const p = await find(params);
   if (!p) return {};
-  return { title: fullName(p), description: `${fullName(p)}: ${p.composition.join(' + ')}. ${p.pack}.` };
+  return { title: fullName(p), description: `${fullName(p)}: ${p.composition.join(' + ')}.` };
 }
 
 export default async function Product({ params }) {
@@ -33,10 +33,12 @@ export default async function Product({ params }) {
           {p.prescription && <p className="rx">Prescription medicine (Rx)</p>}
           <h2>Composition</h2>
           <ul>{p.composition.map((c) => <li key={c}>{c}</li>)}</ul>
-          <dl>
-            <dt>Pack size</dt><dd>{p.pack}</dd>
-            <dt>Storage</dt><dd>{p.storage}</dd>
-          </dl>
+          {(p.pack || p.storage) && (
+            <dl>
+              {p.pack && <><dt>Pack size</dt><dd>{p.pack}</dd></>}
+              {p.storage && <><dt>Storage</dt><dd>{p.storage}</dd></>}
+            </dl>
+          )}
         </div>
       </div>
     </div>
