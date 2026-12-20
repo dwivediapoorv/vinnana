@@ -69,6 +69,12 @@ export default async function Product({ params }) {
             <h2>Frequently asked questions</h2>
             {c.faq.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
           </section>
+          {c.storePreview && (
+            <section className="info">
+              <h2>Store preview</h2>
+              <p><Link href={c.storePreview}>See how the KT Gel store page will look →</Link></p>
+            </section>
+          )}
         </>
       )}
     </div>

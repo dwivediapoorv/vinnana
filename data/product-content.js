@@ -1,6 +1,7 @@
 // Extra page content, keyed by product slug. Have Vinnana approve this wording before launch.
 export const content = {
   'kt-gel': {
+    storePreview: '/store-preview',
     summary: 'A topical gel for relief of joint and muscle pain, inflammation and swelling.',
     uses: ['Strains and sprains', 'Backache', 'Sports injuries', 'Pain, inflammation and swelling in joints and muscles'],
     audience: [
