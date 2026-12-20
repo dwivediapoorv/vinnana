@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Placeholder from '@/components/Placeholder';
 import { products, fullName } from '@/data/products';
+import { content } from '@/data/product-content';
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -16,12 +17,14 @@ const find = async (params) => {
 export async function generateMetadata({ params }) {
   const p = await find(params);
   if (!p) return {};
-  return { title: fullName(p), description: `${fullName(p)}: ${p.composition.join(' + ')}.` };
+  const c = content[p.slug];
+  return { title: fullName(p), description: c ? c.summary : `${fullName(p)}: ${p.composition.join(' + ')}.` };
 }
 
 export default async function Product({ params }) {
   const p = await find(params);
   if (!p) notFound();
+  const c = content[p.slug];
   return (
     <div className="wrap section">
       <Link href="/products" className="back">← All products</Link>
@@ -30,6 +33,7 @@ export default async function Product({ params }) {
         <div>
           <span className="tag">{p.category}</span>
           <h1>{fullName(p)}</h1>
+          {c && <p className="summary">{c.summary}</p>}
           {p.prescription && <p className="rx">Prescription medicine (Rx)</p>}
           <h2>Composition</h2>
           <ul>{p.composition.map((c) => <li key={c}>{c}</li>)}</ul>
@@ -41,6 +45,32 @@ export default async function Product({ params }) {
           )}
         </div>
       </div>
+      {c && (
+        <>
+          <section className="info">
+            <h2>Used for</h2>
+            <ul>{c.uses.map((u) => <li key={u}>{u}</li>)}</ul>
+          </section>
+          <section className="info">
+            <h2>Who it’s for</h2>
+            <div className="audience">
+              {c.audience.map((a) => <div key={a.title}><h3>{a.title}</h3><p>{a.text}</p></div>)}
+            </div>
+          </section>
+          <section className="info">
+            <h2>How to use</h2>
+            <ol>{c.howToUse.map((s) => <li key={s}>{s}</li>)}</ol>
+          </section>
+          <section className="info">
+            <h2>Safety information</h2>
+            <ul>{c.cautions.map((s) => <li key={s}>{s}</li>)}</ul>
+          </section>
+          <section className="info">
+            <h2>Frequently asked questions</h2>
+            {c.faq.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
+          </section>
+        </>
+      )}
     </div>
   );
 }
